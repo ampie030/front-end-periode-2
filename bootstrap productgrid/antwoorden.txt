@@ -1,0 +1,43 @@
+Antwoorden op de reflectievragen van Deel 3
+============================================
+
+Let op: deze antwoorden zijn geschreven alsof je ongeveer twee maanden aan het coderen bent.
+Dit betekent dat ik de begrippen stap voor stap uitleg, alsof ik het aan een klasgenoot uitleg.
+
+Vraag 1: Wat doet getElementById("productGrid")?
+-------------------------------------------------
+getElementById is een ingebouwde functie van de browser (JavaScript).
+Je geeft de functie het id van een HTML-element door, in dit geval "productGrid".
+De browser zoekt in de hele pagina naar het element dat exact dat id heeft en geeft het terug aan je.
+In onze code slaan we dat element op in de variabele productGrid, zodat we het later kunnen gebruiken.
+Dankzij productGrid kunnen we vanuit JavaScript klassen toevoegen en verwijderen aan dat stukje HTML,
+bijvoorbeeld om het aantal kolommen van de grid te veranderen.
+
+Vraag 2: Waar haalt selectedColumns zijn waarde vandaan?
+---------------------------------------------------------
+selectedColumns komt uit de dropdown (het <select>-element met id="columnSelect").
+Elke <option> in die dropdown heeft een value: "2", "3" of "4".
+columnSelect.value leest de value van de optie die momenteel geselecteerd is.
+Als de bezoeker "3 kolommen" kiest, dan is columnSelect.value gelijk aan "3".
+Die tekst ("2", "3" of "4") stoppen we in de variabele selectedColumns,
+zodat we die waarde kunnen gebruiken in de className van de grid.
+
+Vraag 3: Waarom verwijdert de functie eerst de bestaande row-cols-md-*-classes?
+---------------------------------------------------------------------------------
+Stel dat de grid op dit moment 3 kolommen toont (klasse row-cols-md-3).
+De bezoeker verandert de dropdown naar 2 kolommen.
+Als we alleen maar row-cols-md-2 toevoegen, staat er opeens zowel row-cols-md-3 als row-cols-md-2 op het element.
+De browser weet dan niet welke klasse ze moet volgen en de grid kan raar gaan gedragen of beide stijlen proberen tegelijk toe te passen.
+Daarom verwijderen we eerst alle mogelijke row-cols-md-klassen (2, 3 en 4) met classList.remove.
+Pas daarna voegen we precies één klasse toe: row-cols-md-2 (of 3 of 4, afhankelijk van de keuze).
+Zo staat er altijd maar één van die klassen op de grid.
+
+Vraag 4: Welke class zorgt ervoor dat de grid op mobiel één kolom heeft?
+-------------------------------------------------------------------------
+Dat is de class row-cols-1.
+In de openingsregel van de productgrid staan deze classes:
+    class="row row-cols-1 row-cols-md-2 g-3 mt-0"
+row-cols-1 zorgt ervoor dat de grid altijd één kolom heeft, tenzij er een grotere breakpoint afdwingt anders.
+row-cols-md-2 zorgt ervoor dat vanaf het md-breakpoint (tablet, vanaf ongeveer 768px) de grid overschakelt naar 2 kolommen.
+Op mobiel (schermen smaller dan md) geldt alleen row-cols-1, zodat de productkaarten onder elkaar staan.
+De dropdown is op mobiel sowieso verborgen dankzij d-none d-md-block, maar de grid zelf blijft dan gewoon één kolom.
